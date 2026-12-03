@@ -2,7 +2,7 @@ import { Title } from "../../value-object/title"
 import { IReadablePost } from "../../entities/interfaces/readable-post.interface"
 
 export interface IEditablePostRawData {
-    readonly title: Title
+    readonly title: string
     readonly description: string
 }
 
