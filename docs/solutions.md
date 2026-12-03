@@ -18,6 +18,7 @@ This list outlines challenges and solutions to help you understand how this arch
 13. Transactional updating.
 14. Plain object for implementations.
 15. Creating an entity object.
+16. Factories in entities
 
 ## Reading the data
 This is the simplest use case - just get the data from storage and return it. This process includes the following steps:
