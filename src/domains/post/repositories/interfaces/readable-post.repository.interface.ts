@@ -1,7 +1,7 @@
 interface IReadablePostOwnerRawData {
-    id: number
-    firstName: string
-    lastName: string
+    readonly id: number
+    readonly firstName: string
+    readonly lastName: string
 }
 
 export interface IReadablePostRawData {

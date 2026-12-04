@@ -1,6 +1,6 @@
 import { FullName } from "../../value-object/full-name"
-import { IOwner } from "./onwer.interface"
 
-export interface IOwnerWithData extends IOwner {
+export interface IOwnerWithData {
+    readonly id: number
     readonly fullName: FullName
 }
