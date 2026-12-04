@@ -26,7 +26,8 @@ interface IPostOwnerData {
 export class PostMemoryRepository implements
     IReadablePostRepository,
     IOwnerDataRepository,
-    INewPostSaver, IUpdatePostSaver {
+    INewPostSaver,
+    IUpdatePostSaver {
     readonly posts: Map<number, IPostData>
     readonly owners: Map<number, IPostOwnerData>
 
