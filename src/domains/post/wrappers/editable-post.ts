@@ -6,7 +6,7 @@ import { ReadablePost } from "./readable-post"
 
 export class EditablePost extends ReadablePost implements IEditablePost {
     constructor(
-        readonly post: IWritablePost,
+        protected readonly post: IWritablePost,
         protected readonly saver: IUpdatePostSaver
     ) {
         super(post)

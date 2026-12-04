@@ -4,7 +4,7 @@ import { ReadablePost } from "./readable-post"
 
 export class ReadablePostAllowedToOwnerOnly extends ReadablePost implements IReadablePost {
     constructor(
-        readonly post: IReadablePost,
+        protected readonly post: IReadablePost,
         initiator: IAuthorizedUser,
     ) {
         super(post)
