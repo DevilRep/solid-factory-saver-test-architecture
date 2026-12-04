@@ -13,7 +13,6 @@ export class PostDto {
         this.title = title.value
         this.description = description
         this.owner = new OwnerDto(
-            owner.id,
             owner.fullName.firstName,
             owner.fullName.lastName
         )
