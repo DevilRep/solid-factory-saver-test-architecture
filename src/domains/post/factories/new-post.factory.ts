@@ -9,8 +9,8 @@ import { IOwnerFactory } from "./interfaces/owner.factory.interface"
 
 export class NewPostFactory implements INewPostFactory {
     constructor(
-        protected readonly ownerFactory: IOwnerFactory,
-        protected readonly saver: INewPostSaver,
+        private readonly ownerFactory: IOwnerFactory,
+        private readonly saver: INewPostSaver,
         private readonly ownerRepository: IOwnerDataRepository
     ) { }
 
