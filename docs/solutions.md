@@ -209,4 +209,7 @@ This case use the next approach: an entity wrapper checks if the current user ha
 
 Check these issues https://github.com/microsoft/TypeScript/issues/8496, https://github.com/microsoft/TypeScript/issues/59382, https://github.com/microsoft/TypeScript/issues/27538
 
+Basically, there are a few solutions to deal with it:
+* Branded types
+* custom getters/setters
 
