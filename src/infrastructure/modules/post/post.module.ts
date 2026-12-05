@@ -6,7 +6,7 @@ import { PostMemoryInjectableRepository } from '../post-repository/dependencies/
 import { ReadablePostInjectableFactory } from './dependencies/readable-post.injectable.factory'
 import { OwnerInjectableFactory } from './dependencies/owner.injectable.factory'
 import { NewPostInjectableFactory } from './dependencies/new-post.injectable.factory'
-import { EditablePostInjectableFactory } from './dependencies/editable-post.injectable.factory'
+import { EditablePostForOwnerOnlyInjectableFactory } from './dependencies/editable-post-for-owner-only.injectable.factory'
 
 @Module({
     imports: [PostRepositoryModule],
@@ -26,7 +26,7 @@ import { EditablePostInjectableFactory } from './dependencies/editable-post.inje
         },
         {
             provide: 'IEditablePostFactory',
-            useClass: EditablePostInjectableFactory
+            useClass: EditablePostForOwnerOnlyInjectableFactory
         },
 
         {
