@@ -14,11 +14,12 @@ This list outlines challenges and solutions to help you understand how this arch
 9. [Auth process](#auth-process) (additional separate action).
 10. [Sign up](#auth-process).
 11. [Checking access restrictions before an action](#checking-access-restrictions-before-an-action) (additional separate action).
-12. Saving changelogs while updating the data in the store (additional separate action)
-13. Transactional updating.
-14. Plain object for implementations.
-15. Creating an entity object.
-16. Factories in entities
+12. [Implementation with a read-only property is still valid for places that require both read and write access](#implementation-with-a-read-only-property-is-still-valid-for-places-that-require-both-read-and-write-access).
+13. Saving changelogs while updating the data in the store (additional separate action)
+14. Transactional updating.
+15. Plain object for implementations.
+16. Creating an entity object.
+17. Factories in entities
 
 ## Reading the data
 This is the simplest use case - just get the data from storage and return it. This process includes the following steps:
@@ -203,3 +204,9 @@ The second issue relates to the fact that the factory shouldn't call entity obje
 This case use the next approach: an entity wrapper checks if the current user has access to the action or not. The wrapper receives two objects in the constructor: an object for checks and the current authorized user. The constructor makes the decision and throws an exception if needed.
 
 [Here](https://github.com/search?q=repo%3ADevilRep%2Fsolid-factory-saver-test-architecture+e11&type=commits&s=committer-date&o=desc) you can find commits that show this process.
+
+## Implementation with a read-only property is still valid for places that require both read and write access
+
+Check these issues https://github.com/microsoft/TypeScript/issues/8496, https://github.com/microsoft/TypeScript/issues/59382, https://github.com/microsoft/TypeScript/issues/27538
+
+
