@@ -3,6 +3,7 @@ import { AuthenticationModule } from '@nestjs/authentication'
 
 import { UserModule } from '../user/user.module'
 import { AuthModule } from '../auth/auth.module'
+import { PostModule } from '../post/post.module'
 
 @Module({
   imports: [
@@ -22,7 +23,8 @@ import { AuthModule } from '../auth/auth.module'
     }),
 
     UserModule,
-    AuthModule
+    AuthModule,
+    PostModule
   ],
 })
 export class AppModule { }
