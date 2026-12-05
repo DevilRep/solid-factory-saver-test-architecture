@@ -17,9 +17,9 @@ export class EditablePost extends ReadablePost implements IEditablePost {
         this.post.title = new Title(title)
 
         await this.saver.updatePost({
-            id: this.post.id,
-            title: this.post.title.value,
-            description: this.post.description
+            id: this.id,
+            title: this.title.value,
+            description: this.description
         })
     }
 }
