@@ -10,6 +10,9 @@ import { ReadablePostAllowedToOwnerOnly } from "../wrappers/readable-post-allowe
 import { IEditablePostFactory } from "./interfaces/editable-post.factory.interface"
 import { IOwnerFactory } from "./interfaces/owner.factory.interface"
 
+/**
+ * @deprecated
+ */
 export class EditablePostFactory implements IEditablePostFactory {
     constructor(
         private readonly ownerFactory: IOwnerFactory,

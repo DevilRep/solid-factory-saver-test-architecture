@@ -2,6 +2,9 @@ import { IAuthorizedUser } from "../entities/interfaces/authorized-user.interfac
 import { IReadablePost } from "../entities/interfaces/readable-post.interface"
 import { ReadablePost } from "./readable-post"
 
+/**
+ * @deprecated
+ */
 export class ReadablePostAllowedToOwnerOnly extends ReadablePost implements IReadablePost {
     constructor(
         protected readonly post: IReadablePost,
