@@ -23,7 +23,7 @@ export class EditablePostFactory implements IEditablePostFactory {
     async createEditablePost(id: number, initiator: IAuthorizedUser): Promise<IEditablePost> {
         const { title, description, owner } = await this.repository.getPostById(id)
 
-        const newPost = new ExistedPost(
+        const post = new ExistedPost(
             id,
             new Title(title),
             description,
@@ -34,7 +34,8 @@ export class EditablePostFactory implements IEditablePostFactory {
         )
 
         return new EditablePost(
-            new ReadablePostAllowedToOwnerOnly(newPost, initiator),
+            //new ReadablePostAllowedToOwnerOnly(post, initiator),
+            post,
             this.saver
         )
     }

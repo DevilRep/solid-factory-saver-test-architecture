@@ -1,9 +1,11 @@
 import { IAuthorizedUser } from "../entities/interfaces/authorized-user.interface"
-import { IWritablePost } from "../entities/interfaces/writable-post.interface"
+import { IWritablePost, writableSymbol } from "../entities/interfaces/writable-post.interface"
 import { Title } from "../value-object/title"
 import { ReadablePost } from "./readable-post"
 
 export class WritablePostAllowedToOwnerOnly extends ReadablePost implements IWritablePost {
+    declare readonly [writableSymbol]: typeof writableSymbol
+
     constructor(
         protected readonly post: IWritablePost,
         initiator: IAuthorizedUser
