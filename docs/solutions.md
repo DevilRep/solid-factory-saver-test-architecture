@@ -15,7 +15,7 @@ This list outlines challenges and solutions to help you understand how this arch
 10. [Sign up](#auth-process).
 11. [Checking access restrictions before an action](#checking-access-restrictions-before-an-action) (additional separate action).
 12. [Implementation with a read-only property is still valid for places that require both read and write access](#implementation-with-a-read-only-property-is-still-valid-for-places-that-require-both-read-and-write-access).
-13. Saving changelogs while updating the data in the store (additional separate action)
+13. Saving changelogs while updating the data in storage (additional separate action)
 14. Transactional updating.
 15. Plain object for implementations.
 16. Creating an entity object.
@@ -207,9 +207,26 @@ This case use the next approach: an entity wrapper checks if the current user ha
 
 ## Implementation with a read-only property is still valid for places that require both read and write access
 
-Check these issues https://github.com/microsoft/TypeScript/issues/8496, https://github.com/microsoft/TypeScript/issues/59382, https://github.com/microsoft/TypeScript/issues/27538
+This is a very important problem. Long story short: TypeScript allows using classes with only getters where an interface requires write access also. 
+[Here](https://github.com/microsoft/TypeScript/issues/8496), [here](https://github.com/microsoft/TypeScript/issues/59382), and [here](https://github.com/microsoft/TypeScript/issues/27538) you can get more details about this issue.
+
+[This is an example](https://github.com/DevilRep/solid-factory-saver-test-architecture/blob/05b075753eae5a9ffe135fa2a6d7cf8465ce7001/src/domains/post/factories/editable-post.factory.ts) of the issue in this project. The object of the class ReadablePostAllowedToOwnerOnly implements the interface IReadablePost, and it is passed to the EditablePost wrapper that expected an object that implements IWritablePost. TypeScript does not see any issues with that, but Javascript sees while processing the code: there are no setters for the fields title and description. 
 
 Basically, there are a few solutions to deal with it:
 * Branded types
 * custom getters/setters
 
+[Here](https://github.com/search?q=repo%3ADevilRep%2Fsolid-factory-saver-test-architecture+e12&type=commits&s=committer-date&o=desc) you can find an example how to use branded types for this issue.
+
+## Saving changelogs while updating the data in storage
+
+There are a few options for implementing this. First of all, there could be a few different formats for changelogs:
+* with the same fields as the entity has
+* with common fields
+
+The second option means a field stores the data as JSON, with all values for the entity fields.
+
+Second, there are a few options for the process:
+* snapshots: points that contain the state of the entity before and after changes that are used to create a changelog
+* preceding changelogs: the system finds the difference, creates a changelog and applies changes based on this changelog
+* updating the changelog while applying the changes to the field
