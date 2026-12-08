@@ -1,5 +1,4 @@
 import { IAuthorizedUser } from "../entities/interfaces/authorized-user.interface"
-import { IOwnerWithData } from "../entities/interfaces/owner-with-data.interface"
 import { IWritablePost, writableSymbol } from "../entities/interfaces/writable-post.interface"
 import { Title } from "../value-object/title"
 import { ReadablePost } from "./readable-post"
