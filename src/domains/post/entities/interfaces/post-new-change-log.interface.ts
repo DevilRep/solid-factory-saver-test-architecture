@@ -1,5 +1,3 @@
-export interface IPostNewChangeLog {
-    readonly createdAt: Date
+import { IPostReadableChangeLogDetails } from "./post-readable-change-log-details.interface";
 
-    rememberChange(field: string, oldValue: string, newValue: string): void
-}
+export interface IPostNewChangeLog extends IPostReadableChangeLogDetails { }
