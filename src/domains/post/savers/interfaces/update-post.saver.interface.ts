@@ -1,7 +1,12 @@
+export interface IUpdatePostChangeLogSaverRawData {
+    readonly data: Map<string, Map<'old' | 'new', string>> // field -> old -> value, new -> value
+}
+
 export interface IUpdatePostSaverRawData {
     readonly id: number
     readonly title: string
     readonly description: string
+    readonly changeLog?: IUpdatePostChangeLogSaverRawData
 }
 
 export interface IUpdatePostSaver {
