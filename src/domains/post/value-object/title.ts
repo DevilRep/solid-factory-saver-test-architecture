@@ -10,4 +10,8 @@ export class Title {
             throw new Error('The title is too long!')
         }
     }
+
+    isDifferent(anotherTitle: Title): boolean {
+        return this.value !== anotherTitle.value
+    }
 }
