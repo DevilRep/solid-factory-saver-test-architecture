@@ -21,7 +21,6 @@ export * from "./savers/interfaces/new-post.saver.intreface"
 export * from "./savers/interfaces/update-post.saver.interface"
 
 export * from "./factories/editable-post-for-owner-only.factory"
-export * from "./factories/editable-post.factory"
 export * from "./factories/new-post.factory"
 export * from "./factories/owner.factory"
 export * from "./factories/readable-post.factory"
