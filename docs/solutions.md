@@ -15,11 +15,11 @@ This list outlines challenges and solutions to help you understand how this arch
 10. [Sign up](#auth-process).
 11. [Checking access restrictions before an action](#checking-access-restrictions-before-an-action) (additional separate action).
 12. [Implementation with a read-only property is still valid for places that require both read and write access](#implementation-with-a-read-only-property-is-still-valid-for-places-that-require-both-read-and-write-access).
-13. Saving changelogs while updating the data in storage (additional separate action)
+13. [Saving changelogs while updating the data in storage](#saving-changelogs-while-updating-the-data-in-storage) (additional separate action)
 14. Transactional updating.
 15. Plain object for implementations.
 16. Creating an entity object.
-17. Factories in entities
+17. Factories in entities.
 
 ## Reading the data
 This is the simplest use case - just get the data from storage and return it. This process includes the following steps:
@@ -230,3 +230,48 @@ Second, there are a few options for the process:
 * snapshots: points that contain the state of the entity before and after changes that are used to create a changelog
 * preceding changelogs: the system finds the difference, creates a changelog and applies changes based on this changelog
 * updating the changelog while applying the changes to the field
+
+The first option includes these steps:
+* create a snapshot from the current entity
+* update entity fields
+* create another snapshot from the updated entity
+* create a changelog based on both snapshots
+* save the entity's data and changelog in one saver's request
+
+Pros:
+* the changelog can store the data in any format, and this logic can be changed separately from other processes
+
+Cons:
+* possible missed changes while adding a new field: it should be added in a few places, including the logic of creating a changelog and updating the entity's fields. As a result - there is a change, but there isn't a changelog
+
+Another option - preceding changelogs. It works the next way:
+* find the difference between the current entity data and new data for update
+* create a changelog based on required changes. The changelog doesn't store the same data; it stores only the difference
+* update the entity's fields using the changelog, not the data provided by the user data
+* save the entity's data and changelog in one saver's request
+
+This option requires having a function/wrapper to update only specific fields, not all at the same time (all fields should be optional).
+
+Pros:
+* if changes are applied to the entity, it means there is a changelog for that for sure
+* changelog stores the difference that can be applied again using the same function to get the same result
+
+Cons:
+* there are still two places (excluding saving the data to storage) that should be updated while adding a new field. But missing at least one part doesn't allow to apply changes - both parts must exist. 
+
+The third option is based on another idea: updating the changelog while updating the entity's data. Here is its workflow:
+* create a changelog using a factory and pass it to the entity
+* wrap the entity in another wrapper that implements the writable interface (allows updating some fields one by one). 
+* updating the fields one by one (in the same way as for other options). Now the new wrapper from the previous step passed the data to the wrapped object and updated the changelog
+* save the entity's data and changelog in one saver's request
+
+Pros:
+* both places (excluding saving the data to storage) that should be updated to support changes for a field are related and can't be skipped accidentally, because there are two implementations for the writable interface: adding the field to the interface and creating a new factory require implementing setters for the wrapper.
+* updating the changelog is separate from other logic without downsides
+
+Cons:
+* none
+
+Let's go back to the changelog itself. The approach with storing changes in JSON format is very handy, because it helps to avoid updating the logic for the last step (save the entity's data and changelog in one saver's request) for all workflows when a new field should be added, while the first option with the same fields as for the entity requires updating this part also.
+
+[Here](https://github.com/search?q=repo%3ADevilRep%2Fsolid-factory-saver-test-architecture+e13&type=commits&s=committer-date&o=desc) you can find an example with the third workflow and the second option of storing the data.
