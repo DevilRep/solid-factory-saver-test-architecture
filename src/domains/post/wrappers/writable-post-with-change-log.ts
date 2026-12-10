@@ -23,16 +23,16 @@ export class WritablePostWithChangeLog extends ReadablePost implements IWritable
         return this.post.description;
     }
 
-    set title(value: Title) {
-        if (this.title.isDifferent(value)) {
+    set title(newTitle: Title) {
+        if (this.title.isDifferent(newTitle)) {
             const newLogRecord = new Map()
             newLogRecord.set('old', this.title.value)
-            newLogRecord.set('new', value)
+            newLogRecord.set('new', newTitle.value)
 
             this.changeLog.data.set('title', newLogRecord)
         }
 
-        this.post.title = value
+        this.post.title = newTitle
     }
 
     set description(value: string) {
