@@ -16,10 +16,11 @@ This list outlines challenges and solutions to help you understand how this arch
 11. [Checking access restrictions before an action](#checking-access-restrictions-before-an-action) (additional separate action).
 12. [Implementation with a read-only property is still valid for places that require both read and write access](#implementation-with-a-read-only-property-is-still-valid-for-places-that-require-both-read-and-write-access).
 13. [Saving changelogs while updating the data in storage](#saving-changelogs-while-updating-the-data-in-storage) (additional separate action)
-14. Transactional updating.
-15. Plain object for implementations.
-16. Creating an entity object.
-17. Factories in entities.
+14. Returning array by HTTP.
+15. Transactional updating.
+16. Plain object for implementations.
+17. Creating a new record.
+18. Factories in entities.
 
 ## Reading the data
 This is the simplest use case - just get the data from storage and return it. This process includes the following steps:
