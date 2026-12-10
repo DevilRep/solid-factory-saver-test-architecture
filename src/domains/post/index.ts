@@ -15,6 +15,7 @@ export * from "./wrappers/interfaces/writable-post-with-change-log.interface"
 export * from "./factories/interfaces/editable-post.factory.interface"
 export * from "./factories/interfaces/new-post.factory.interface"
 export * from "./factories/interfaces/owner.factory.interface"
+export * from "./factories/interfaces/post-new-change-log.factory.interface"
 export * from "./factories/interfaces/readable-post.factory.interface"
 
 export * from "./repositories/interfaces/owner-data.repository.interface"
