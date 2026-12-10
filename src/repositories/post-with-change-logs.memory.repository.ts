@@ -1,4 +1,5 @@
 import { IUpdatePostChangeLogSaverRawData, IUpdatePostSaverRawData } from "@domain/post"
+
 import { PostMemoryRepository } from "./post.memory.repository"
 
 export class PostWithChangeLogsMemoryRepository extends PostMemoryRepository {
@@ -13,7 +14,7 @@ export class PostWithChangeLogsMemoryRepository extends PostMemoryRepository {
         post.title = title
         post.description = description
 
-        if (changeLog) {
+        if (changeLog?.data.size) {
             this.changeLogs.get(id.toString())?.push(changeLog)
         }
     }

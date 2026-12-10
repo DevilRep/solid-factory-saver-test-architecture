@@ -20,7 +20,7 @@ export class EditablePostWithChangeLog extends ReadablePost implements IEditable
             id: this.post.id,
             title: this.post.title.value,
             description: this.post.description,
-            changeLog: this.post.changeLog
+            changeLog: this.post.changeLog.data.size ? this.post.changeLog : undefined
         })
     }
 }
