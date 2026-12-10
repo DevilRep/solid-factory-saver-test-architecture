@@ -1,13 +1,16 @@
 import { Module } from '@nestjs/common'
 
-import { PostMemoryInjectableRepository } from './dependencies/post.memory.injectable.repository'
+import { PostWithChangeLogInjectableRepository } from './dependencies/post-with-change-log.injectable.repository'
 
-const repo = new PostMemoryInjectableRepository()
+const repo = new PostWithChangeLogInjectableRepository()
 
 @Module({
-    providers: [PostMemoryInjectableRepository],
+    providers: [{
+        provide: 'PostMemoryInjectableRepository',
+        useValue: repo
+    }],
     exports: [{
-        provide: PostMemoryInjectableRepository,
+        provide: 'PostMemoryInjectableRepository',
         useValue: repo
     }],
 })

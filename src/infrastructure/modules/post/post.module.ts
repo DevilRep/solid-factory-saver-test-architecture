@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common'
 
 import { PostRepositoryModule } from '../post-repository/post-repository.module'
 import { PostController } from './post.controller'
-import { PostMemoryInjectableRepository } from '../post-repository/dependencies/post.memory.injectable.repository'
 import { ReadablePostInjectableFactory } from './dependencies/readable-post.injectable.factory'
 import { OwnerInjectableFactory } from './dependencies/owner.injectable.factory'
 import { NewPostInjectableFactory } from './dependencies/new-post.injectable.factory'
-import { EditablePostForOwnerOnlyInjectableFactory } from './dependencies/editable-post-for-owner-only.injectable.factory'
+import { PostNewChangeLogInjectableFactory } from './dependencies/post-new-change-log.injectable.factory'
+import { EditablePostWithChangeLogInjectableFactory } from './dependencies/editable-post-with-change-log.injectable.factory'
 
 @Module({
     imports: [PostRepositoryModule],
@@ -26,24 +26,28 @@ import { EditablePostForOwnerOnlyInjectableFactory } from './dependencies/editab
         },
         {
             provide: 'IEditablePostFactory',
-            useClass: EditablePostForOwnerOnlyInjectableFactory
+            useClass: EditablePostWithChangeLogInjectableFactory
+        },
+        {
+            provide: 'IPostNewChangeLogFactory',
+            useClass: PostNewChangeLogInjectableFactory
         },
 
         {
             provide: 'IReadablePostRepository',
-            useExisting: PostMemoryInjectableRepository
+            useExisting: 'PostMemoryInjectableRepository'
         },
         {
             provide: 'INewPostSaver',
-            useExisting: PostMemoryInjectableRepository
+            useExisting: 'PostMemoryInjectableRepository'
         },
         {
             provide: 'IUpdatePostSaver',
-            useExisting: PostMemoryInjectableRepository
+            useExisting: 'PostMemoryInjectableRepository'
         },
         {
             provide: 'IOwnerDataRepository',
-            useExisting: PostMemoryInjectableRepository
+            useExisting: 'PostMemoryInjectableRepository'
         }
     ],
 })

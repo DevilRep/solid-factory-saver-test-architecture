@@ -4,6 +4,9 @@ import { Title } from "../value-object/title"
 import { IEditablePost, IEditablePostRawData } from "./interfaces/editable-post.interface"
 import { ReadablePost } from "./readable-post"
 
+/**
+ * @deprecated
+ */
 export class EditablePost extends ReadablePost implements IEditablePost {
     constructor(
         protected readonly post: IWritablePost,
