@@ -16,11 +16,12 @@ This list outlines challenges and solutions to help you understand how this arch
 11. [Checking access restrictions before an action](#checking-access-restrictions-before-an-action) (additional separate action).
 12. [Implementation with a read-only property is still valid for places that require both read and write access](#implementation-with-a-read-only-property-is-still-valid-for-places-that-require-both-read-and-write-access).
 13. [Saving changelogs while updating the data in storage](#saving-changelogs-while-updating-the-data-in-storage) (additional separate action)
-14. Returning array by HTTP.
+14. [Returning array by HTTP](#returning-array-by-http).
 15. Transactional updating.
 16. Plain object for implementations.
 17. Creating a new record.
 18. Factories in entities.
+19. Removing the record.
 
 ## Reading the data
 This is the simplest use case - just get the data from storage and return it. This process includes the following steps:
@@ -276,3 +277,13 @@ Cons:
 Let's go back to the changelog itself. The approach with storing changes in JSON format is very handy, because it helps to avoid updating the logic for the last step (save the entity's data and changelog in one saver's request) for all workflows when a new field should be added, while the first option with the same fields as for the entity requires updating this part also.
 
 [Here](https://github.com/search?q=repo%3ADevilRep%2Fsolid-factory-saver-test-architecture+e13&type=commits&s=committer-date&o=desc) you can find an example with the third workflow and the second option of storing the data.
+
+## Returning array by HTTP
+
+This challenge reveal another interesting problem: how should be created a several objects? Obviously, it should be done by a factory. But what should be as a result of that creation? There are two options:
+* the factory returns an array of object
+* the factory creates a wrapper that contains the array of object
+
+The first option is simple and can be used in simplest case. The second one requires additional class (that could be generic). That class also can handle some additional features, like pagination data (limit, page, total items and total pages).
+
+[Here](https://github.com/search?q=repo%3ADevilRep%2Fsolid-factory-saver-test-architecture+e14&type=commits&s=committer-date&o=desc) you can find an example with the pagination.
