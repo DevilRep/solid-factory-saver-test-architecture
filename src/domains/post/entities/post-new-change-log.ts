@@ -1,7 +1,6 @@
 import { IPostNewChangeLog } from "./interfaces/post-new-change-log.interface"
-import { IPostReadableChangeLogDetails } from "./interfaces/post-readable-change-log-details.interface"
 
-export class PostNewChangeLog implements IPostReadableChangeLogDetails, IPostNewChangeLog {
+export class PostNewChangeLog implements IPostNewChangeLog {
     readonly createdAt: Date
     readonly data: Map<string, Map<'old' | 'new', string>> // field -> old -> value, new -> value
 
