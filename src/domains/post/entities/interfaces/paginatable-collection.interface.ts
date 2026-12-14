@@ -4,7 +4,7 @@ import { PositiveNumber } from "../../value-object/positive-number"
 export interface IPaginatableCollection<T> {
     readonly items: T[]
 
-    readonly itemsPerPage: PositiveNumber
+    readonly itemsPerPage: NaturalNumber
     readonly currentPage: NaturalNumber
     readonly totalPages: PositiveNumber
 }

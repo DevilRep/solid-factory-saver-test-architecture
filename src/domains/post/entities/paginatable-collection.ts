@@ -5,7 +5,7 @@ import { IPaginatableCollection } from "./interfaces/paginatable-collection.inte
 export class PaginatableCollection<T> implements IPaginatableCollection<T> {
     constructor(
         readonly items: T[],
-        readonly itemsPerPage: PositiveNumber,
+        readonly itemsPerPage: NaturalNumber,
         readonly currentPage: NaturalNumber,
         readonly totalItems: PositiveNumber
     ) { }
