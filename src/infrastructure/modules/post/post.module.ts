@@ -7,6 +7,7 @@ import { OwnerInjectableFactory } from './dependencies/owner.injectable.factory'
 import { NewPostInjectableFactory } from './dependencies/new-post.injectable.factory'
 import { PostNewChangeLogInjectableFactory } from './dependencies/post-new-change-log.injectable.factory'
 import { EditablePostWithChangeLogInjectableFactory } from './dependencies/editable-post-with-change-log.injectable.factory'
+import { PostReadableChangeLogsInjectableFactory } from './dependencies/post-readable-change-logs.injectable.factory'
 
 @Module({
     imports: [PostRepositoryModule],
@@ -32,6 +33,10 @@ import { EditablePostWithChangeLogInjectableFactory } from './dependencies/edita
             provide: 'IPostNewChangeLogFactory',
             useClass: PostNewChangeLogInjectableFactory
         },
+        {
+            provide: 'IPostReadableChangeLogsFactory',
+            useClass: PostReadableChangeLogsInjectableFactory
+        },
 
         {
             provide: 'IReadablePostRepository',
@@ -47,6 +52,10 @@ import { EditablePostWithChangeLogInjectableFactory } from './dependencies/edita
         },
         {
             provide: 'IOwnerDataRepository',
+            useExisting: 'PostMemoryInjectableRepository'
+        },
+        {
+            provide: 'IPostReadableChangeLogRepository',
             useExisting: 'PostMemoryInjectableRepository'
         }
     ],
